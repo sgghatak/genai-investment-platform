@@ -1,14 +1,14 @@
-from app.config import settings
+from loguru import logger
+
+from app.config import configure_logging, settings
 
 
 def main():
-    print("=" * 50)
-    print(settings.app_name)
-    print("=" * 50)
+    configure_logging()
 
-    print(f"Environment : {settings.app_env}")
-    print(f"Database    : {settings.db_name}")
-    print(f"Log Level   : {settings.log_level}")
+    logger.info(f"Starting {settings.app_name}")
+    logger.info(f"Environment: {settings.app_env}")
+    logger.info("Application initialized successfully")
 
 
 if __name__ == "__main__":
