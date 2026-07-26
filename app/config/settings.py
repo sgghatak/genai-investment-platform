@@ -1,5 +1,5 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
-
+from pydantic import computed_field
 
 class Settings(BaseSettings):
     """Application settings loaded from environment variables."""
@@ -35,6 +35,16 @@ class Settings(BaseSettings):
     # --------------------------
     openai_api_key: str = ""
     openai_model: str = "gpt-5"
+
+    @computed_field
+    @property
+    def database_url(self) -> str:
+        return (
+            f"postgresql+psycopg://"
+            f"{self.db_user}:{self.db_password}"
+            f"@{self.db_host}:{self.db_port}"
+            f"/{self.db_name}"
+        )
 
 
 settings = Settings()
