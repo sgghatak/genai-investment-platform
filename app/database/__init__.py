@@ -9,3 +9,9 @@ __all__ = [
     "engine",
     "SessionLocal",
 ]
+
+"""
+SQLAlchemy ORM models.
+"""
+
+# Import ORM models here as they are added so Alembic discovers them.

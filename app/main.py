@@ -8,7 +8,9 @@ def main():
 
     logger.info(f"Starting {settings.app_name}")
     logger.info(f"Environment: {settings.app_env}")
+    logger.info(f"DB Hostname: {settings.db_host}")
     logger.info("Application initialized successfully")
+
 
 
 if __name__ == "__main__":

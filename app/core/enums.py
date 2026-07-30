@@ -1,30 +1,39 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AssetType(str, Enum):
-    """Supported investment asset types."""
-
-    MUTUAL_FUND = "Mutual Fund"
-    ETF = "ETF"
-    STOCK = "Stock"
-    REIT = "REIT"
-    INVIT = "InvIT"
-    COMMODITY = "Commodity"
-    BOND = "Bond"
-    CASH = "Cash"
-    OTHER = "Other"
+class Environment(StrEnum):
+    DEVELOPMENT = "development"
+    TEST = "test"
+    PRODUCTION = "production"
 
 
-class Currency(str, Enum):
-    """Supported currencies."""
-
+class Currency(StrEnum):
     INR = "INR"
     USD = "USD"
 
 
-class Environment(str, Enum):
-    """Application environments."""
+class AssetType(StrEnum):
+    MUTUAL_FUND = "mutual_fund"
+    ETF = "etf"
+    STOCK = "stock"
+    BOND = "bond"
+    REIT = "reit"
+    INVIT = "invit"
+    GOLD = "gold"
+    CASH = "cash"
+    OTHER = "other"
 
-    DEVELOPMENT = "development"
-    TEST = "test"
-    PRODUCTION = "production"
+
+class SourceType(StrEnum):
+    GOOGLE_SHEET = "google_sheet"
+    CSV = "csv"
+    API = "api"
+
+
+class Provider(StrEnum):
+    GOOGLE = "google"
+    CAMS = "cams"
+    KFINTECH = "kfintech"
+    ZERODHA = "zerodha"
+    GROWW = "groww"
+    MANUAL = "manual"

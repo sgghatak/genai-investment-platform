@@ -5,6 +5,7 @@ from sqlalchemy import engine_from_config, pool
 
 from app.config import settings
 from app.database import Base
+import app.database.models
 
 # Import all ORM models here so that Alembic can discover them
 # Example:
