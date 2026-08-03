@@ -1,20 +1,48 @@
+"""
+PortfolioSource ORM model.
+
+Represents an external source of investment data.
+
+Examples:
+    - Google Sheets
+    - CSV
+    - Broker API
+
+A PortfolioSource owns one or more Investment records.
+"""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from sqlalchemy import Boolean, Enum, String
 from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from app.core.constants import PORTFOLIO_SOURCE_NAME_LENGTH
 from app.core.enums import Provider, SourceType
 from app.database import BaseModel
+
+if TYPE_CHECKING:
+    from app.database.models.investment import Investment
 
 
 class PortfolioSource(BaseModel):
     """
-    Configuration describing where portfolio data is imported from.
+    Represents an external source of investment data.
+
+    Examples:
+        - Google Sheets
+        - CSV
+        - Broker API
+
+    A PortfolioSource owns one or more Investment records.
     """
 
     __tablename__ = "portfolio_sources"
 
     name: Mapped[str] = mapped_column(
-        String(150),
+        String(PORTFOLIO_SOURCE_NAME_LENGTH),
         nullable=False,
     )
 
@@ -38,4 +66,10 @@ class PortfolioSource(BaseModel):
         Boolean,
         nullable=False,
         default=True,
+    )
+
+    investments: Mapped[list["Investment"]] = relationship(
+        back_populates="portfolio_source",
+        cascade="all, delete-orphan",
+        lazy="select",
     )

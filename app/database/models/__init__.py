@@ -1,7 +1,7 @@
-# app/database/models/__init__.py
-
 from .portfolio_source import PortfolioSource
+from .investment import Investment
 
 __all__ = [
     "PortfolioSource",
+    "Investment",
 ]
