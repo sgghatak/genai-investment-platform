@@ -1,4 +1,5 @@
 from enum import StrEnum
+from enum import Enum
 
 
 class Environment(StrEnum):
@@ -37,3 +38,10 @@ class Provider(StrEnum):
     ZERODHA = "zerodha"
     GROWW = "groww"
     MANUAL = "manual"
+
+class TransactionType(str, Enum):
+    """Supported investment transaction types."""
+
+    PURCHASE = "purchase"
+    REDEMPTION = "redemption"
+    DIVIDEND = "dividend"

@@ -33,6 +33,7 @@ from app.database import BaseModel
 
 if TYPE_CHECKING:
     from app.database.models.portfolio_source import PortfolioSource
+    from app.database.models.transaction import Transaction
 
 
 class Investment(BaseModel):
@@ -100,5 +101,11 @@ class Investment(BaseModel):
 
     portfolio_source: Mapped["PortfolioSource"] = relationship(
         back_populates="investments",
+        lazy="select",
+    )
+
+    transactions: Mapped[list["Transaction"]] = relationship(
+        back_populates="investment",
+        cascade="all, delete-orphan",
         lazy="select",
     )

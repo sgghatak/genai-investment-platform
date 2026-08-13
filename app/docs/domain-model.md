@@ -51,13 +51,67 @@ Investment metadata changes infrequently.
 
 ## Transaction
 
-Represents immutable investment activity.
+The `transactions` table stores immutable financial events associated with an investment.
 
-Examples
+### Columns
 
-- Purchase
-- Redemption
-- Dividend
+| Column             | Type                     | Nullable | Description                       |
+| ------------------ | ------------------------ | -------: | --------------------------------- |
+| `id`               | UUID                     |       No | Primary key                       |
+| `investment_id`    | UUID                     |       No | Investment owning the transaction |
+| `transaction_date` | DATE                     |       No | Date of the financial event       |
+| `transaction_type` | ENUM                     |       No | Purchase, redemption, or dividend |
+| `amount`           | NUMERIC(18,2)            |       No | Transaction amount                |
+| `units`            | NUMERIC(18,6)            |      Yes | Units involved in the transaction |
+| `price`            | NUMERIC(18,6)            |      Yes | Price/NAV per unit                |
+| `created_at`       | TIMESTAMP WITH TIME ZONE |       No | Record creation time              |
+| `updated_at`       | TIMESTAMP WITH TIME ZONE |       No | Record update time                |
+
+### Relationships
+
+```text
+PortfolioSource (1)
+        │
+        ▼
+Investment (N)
+        │
+        ▼
+Transaction (N)
+```
+
+A Transaction belongs to exactly one Investment.
+
+### Constraints
+
+* `investment_id` references `investments.id`.
+* Deleting an Investment cascades to its Transactions.
+* `amount` is required.
+* `units` and `price` may be NULL for transaction types that do not require them.
+* Financial values use PostgreSQL `NUMERIC` rather than floating-point types.
+
+### Transaction Types
+
+Version 1:
+
+* `PURCHASE`
+* `REDEMPTION`
+* `DIVIDEND`
+
+Additional transaction types should only be added when required by actual data.
+
+### Derived Values
+
+The following are not stored in `transactions`:
+
+* Current holdings
+* Market value
+* Profit/Loss
+* Return
+* Portfolio allocation
+* XIRR
+
+These are calculated from transactions and market data.
+
 
 Transactions are the source of truth.
 

@@ -16,8 +16,9 @@ Completed ✅
 ## Phase 2 – Investment Domain
 
 - [x] PortfolioSource
-- [ ] Investment
-- [ ] Transaction
+- [x] Investment
+- [x] Transaction design and documentation
+- [ ] Transaction implementation
 
 Goal
 
